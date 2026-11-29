@@ -248,24 +248,24 @@ function InlineSpeedEditor({
         isProcessing || isCancelling || isRateLimited || formattedSpeed === 1 || !clip?.id
 
     return (
-        <div className="mt-4 pt-4 border-t border-zinc-200 space-y-4">
+        <div className="mt-4 pt-4 border-t border-line space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5 items-start">
                 {/* Left Column: Estimated Duration & Optional Video Preview */}
                 <div className="md:col-span-6 min-w-0">
-                    <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-3.5 space-y-3">
+                    <div className="bg-surface-muted border border-line rounded-xl p-3.5 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
                                 <span className="sr-only">Original</span>
-                                <span className="font-mono tabular-nums text-sm font-semibold text-zinc-900">
+                                <span className="font-mono tabular-nums text-sm font-semibold text-ink">
                                     {effectiveOriginalDuration > 0
                                         ? format_duration(effectiveOriginalDuration)
                                         : '--:--'}
                                 </span>
 
-                                <ArrowRight size={15} weight="bold" aria-hidden="true" className="text-zinc-400" />
+                                <ArrowRight size={15} weight="bold" aria-hidden="true" className="text-ink-faint" />
 
                                 <span className="sr-only">Estimated total</span>
-                                <span className="font-mono tabular-nums font-bold text-blue-600 text-base">
+                                <span className="font-mono tabular-nums font-bold text-accent-ink text-base">
                                     {effectiveOriginalDuration > 0 ? format_duration(estimatedDuration) : '--:--'}
                                 </span>
                             </div>
@@ -274,7 +274,7 @@ function InlineSpeedEditor({
                                 <button
                                     type="button"
                                     onClick={() => setShowPreview((prev) => !prev)}
-                                    className="ml-auto shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors"
+                                    className="ml-auto shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-accent-soft text-accent-ink border border-accent-line hover:bg-accent-soft-hover transition-colors"
                                 >
                                     {showPreview ? (
                                         <>
@@ -292,7 +292,7 @@ function InlineSpeedEditor({
                         </div>
 
                         {showPreview && resolvedClipUrl && (
-                            <div className="rounded-lg overflow-hidden bg-zinc-950 border border-zinc-200">
+                            <div className="rounded-lg overflow-hidden bg-zinc-950 border border-line">
                                 <video
                                     ref={videoRef}
                                     src={resolvedClipUrl}
@@ -308,10 +308,10 @@ function InlineSpeedEditor({
                 {/* Right Column: Compact Playback Speed Slider, Quick Presets & Submit */}
                 <div className="md:col-span-6 min-w-0 space-y-3">
                     <div className="flex items-center justify-between gap-3">
-                        <label htmlFor={sliderId} className="text-sm font-semibold text-zinc-900">
+                        <label htmlFor={sliderId} className="text-sm font-semibold text-ink">
                             Playback speed
                         </label>
-                        <span className="font-mono tabular-nums text-xs font-bold text-zinc-900 bg-zinc-100 border border-zinc-200 px-2.5 py-1 rounded-lg">
+                        <span className="font-mono tabular-nums text-xs font-bold text-ink bg-surface-hover border border-line px-2.5 py-1 rounded-lg">
                             {formattedSpeed}x
                         </span>
                     </div>
@@ -326,10 +326,10 @@ function InlineSpeedEditor({
                             value={speed}
                             disabled={isProcessing}
                             onChange={(e) => handle_speed_change(parseFloat(e.target.value))}
-                            className="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-blue-600 disabled:opacity-50"
+                            className="w-full h-2 bg-surface-strong rounded-lg appearance-none cursor-pointer accent-blue-600 disabled:opacity-50"
                         />
                         {/* Place 1x at (1 - 0.25) / (2 - 0.25) = 42.857% so the label aligns under the thumb at 1x. */}
-                        <div className="relative h-4 text-[11px] font-mono text-zinc-500 mt-1 select-none">
+                        <div className="relative h-4 text-[11px] font-mono text-ink-subtle mt-1 select-none">
                             <span className="absolute left-0">0.25x</span>
                             <span
                                 className="absolute -translate-x-1/2"
@@ -358,8 +358,8 @@ function InlineSpeedEditor({
                                         onClick={() => handle_speed_change(preset)}
                                         className={`inline-flex items-center justify-center min-h-[38px] lg:min-h-[40px] px-2 lg:px-3 py-1.5 rounded-xl font-mono tabular-nums text-xs lg:text-sm font-semibold border transition-colors disabled:opacity-50 ${
                                             isActive
-                                                ? 'bg-blue-50 text-blue-700 border-blue-200'
-                                                : 'bg-white text-zinc-700 border-zinc-200 hover:bg-blue-50/60 hover:text-blue-700 hover:border-blue-200'
+                                                ? 'bg-accent-soft text-accent-ink border-accent-line'
+                                                : 'bg-surface text-ink-soft border-line hover:bg-accent-soft/60 hover:text-accent-ink hover:border-accent-line'
                                         }`}
                                     >
                                         {preset}x
@@ -379,7 +379,7 @@ function InlineSpeedEditor({
                                 }
                                 title={isProcessing ? `Applying ${formattedSpeed}x speed...` : undefined}
                                 onClick={handle_apply_speed}
-                                className={`inline-flex items-center justify-center gap-1.5 lg:gap-2 min-h-[38px] lg:min-h-[40px] py-1.5 lg:py-2 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 text-xs lg:text-sm font-semibold transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap ${
+                                className={`inline-flex items-center justify-center gap-1.5 lg:gap-2 min-h-[38px] lg:min-h-[40px] py-1.5 lg:py-2 rounded-xl bg-accent-soft text-accent-ink border border-accent-line hover:bg-accent-soft-hover text-xs lg:text-sm font-semibold transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap ${
                                     isProcessing ? 'w-[38px] lg:w-[40px] px-0' : 'px-3 lg:px-4'
                                 }`}
                             >
@@ -413,7 +413,7 @@ function InlineSpeedEditor({
                     </div>
 
                     {formattedSpeed === 1 && !isProcessing && !isRateLimited && (
-                        <p className="text-xs text-zinc-500 text-right">
+                        <p className="text-xs text-ink-subtle text-right">
                             Select a speed other than 1x to apply.
                         </p>
                     )}
@@ -432,7 +432,7 @@ function InlineSpeedEditor({
             {errorMessage && (
                 <div
                     role="alert"
-                    className="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 text-sm font-medium"
+                    className="bg-danger-soft border border-danger-line text-danger-strong rounded-xl px-4 py-3 text-sm font-medium"
                 >
                     {errorMessage}
                 </div>
@@ -440,14 +440,14 @@ function InlineSpeedEditor({
 
             {/* Completed Speed-Edited Output Actions */}
             {speedOutput && (
-                <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 sm:p-3.5 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 text-emerald-950">
-                        <CheckCircle size={18} weight="fill" aria-hidden="true" className="text-emerald-600 shrink-0" />
+                <div className="bg-success-soft border border-success-line rounded-xl p-2.5 sm:p-3.5 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 text-success-strong">
+                        <CheckCircle size={18} weight="fill" aria-hidden="true" className="text-success-ink shrink-0" />
                         <span className="text-xs sm:text-sm font-semibold whitespace-nowrap">
                             {speedOutput.appliedSpeed}x<span className="hidden sm:inline"> clip</span> ready
                         </span>
                         {speedOutput.size && (
-                            <span className="font-mono text-[11px] sm:text-xs text-emerald-800 bg-white border border-emerald-200 px-1.5 sm:px-2 py-0.5 rounded-lg shrink-0">
+                            <span className="font-mono text-[11px] sm:text-xs text-success-ink bg-surface border border-success-line px-1.5 sm:px-2 py-0.5 rounded-lg shrink-0">
                                 {speedOutput.size}
                             </span>
                         )}
@@ -459,10 +459,10 @@ function InlineSpeedEditor({
                             onClick={handle_share_output}
                             aria-label={`Share URL for ${speedOutput.appliedSpeed}x ${resolution} clip`}
                             title={copyState === 'copied' ? 'Copied!' : 'Share URL'}
-                            className="w-[36px] h-[36px] sm:w-[40px] sm:h-[40px] inline-flex items-center justify-center rounded-xl bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 transition-colors"
+                            className="w-[36px] h-[36px] sm:w-[40px] sm:h-[40px] inline-flex items-center justify-center rounded-xl bg-accent-soft border border-accent-line text-accent-ink hover:bg-accent-soft-hover transition-colors"
                         >
                             {copyState === 'copied' ? (
-                                <Check size={16} weight="bold" aria-hidden="true" className="text-emerald-600" />
+                                <Check size={16} weight="bold" aria-hidden="true" className="text-success-ink" />
                             ) : (
                                 <LinkSimple size={16} weight="bold" aria-hidden="true" />
                             )}
@@ -474,7 +474,7 @@ function InlineSpeedEditor({
                             onClick={handle_download_output}
                             aria-label={`Download ${speedOutput.appliedSpeed}x ${resolution} clip`}
                             title={isDownloadingOutput ? 'Downloading...' : 'Download'}
-                            className="w-[36px] h-[36px] sm:w-[40px] sm:h-[40px] inline-flex items-center justify-center rounded-xl bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 transition-all active:scale-[0.98] disabled:opacity-50"
+                            className="w-[36px] h-[36px] sm:w-[40px] sm:h-[40px] inline-flex items-center justify-center rounded-xl bg-accent-soft border border-accent-line text-accent-ink hover:bg-accent-soft-hover transition-all active:scale-[0.98] disabled:opacity-50"
                         >
                             {isDownloadingOutput ? (
                                 <CircleNotch size={16} weight="bold" aria-hidden="true" className="animate-spin" />

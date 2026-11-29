@@ -1,5 +1,114 @@
 @import "tailwindcss";
 
+/* Class-based dark mode: the `dark` class on <html> (set by index.html + ThemeToggle) drives `dark:` utilities. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Semantic colour tokens. Light values equal the original zinc/blue/etc. classes so light mode is unchanged.
+ * Dark values are swapped once here instead of repeating `dark:` on every element.
+ */
+:root {
+    color-scheme: light;
+    --canvas: var(--color-zinc-50);
+    --surface: var(--color-white);
+    --surface-muted: var(--color-zinc-50);
+    --surface-hover: var(--color-zinc-100);
+    --surface-strong: var(--color-zinc-200);
+    --line: var(--color-zinc-200);
+    --line-strong: var(--color-zinc-300);
+    --ink: var(--color-zinc-950);
+    --ink-soft: var(--color-zinc-700);
+    --ink-muted: var(--color-zinc-600);
+    --ink-subtle: var(--color-zinc-500);
+    --ink-faint: var(--color-zinc-400);
+    --accent-soft: var(--color-blue-50);
+    --accent-soft-hover: var(--color-blue-100);
+    --accent-line: var(--color-blue-200);
+    --accent-ink: var(--color-blue-700);
+    --success-soft: var(--color-emerald-50);
+    --success-line: var(--color-emerald-200);
+    --success-ink: var(--color-emerald-700);
+    --success-strong: var(--color-emerald-950);
+    --danger-soft: var(--color-red-50);
+    --danger-line: var(--color-red-200);
+    --danger-ink: var(--color-red-600);
+    --danger-strong: var(--color-red-800);
+    --warning-soft: var(--color-amber-50);
+    --warning-soft-hover: var(--color-amber-100);
+    --warning-line: var(--color-amber-200);
+    --warning-ink: var(--color-amber-700);
+    --warning-strong: var(--color-amber-950);
+    --focus-ring: var(--color-blue-600);
+}
+
+.dark {
+    /* Makes native scrollbars, form controls and video controls follow the dark theme too. */
+    color-scheme: dark;
+    --canvas: var(--color-zinc-950);
+    --surface: var(--color-zinc-900);
+    --surface-muted: var(--color-zinc-950);
+    --surface-hover: var(--color-zinc-800);
+    --surface-strong: var(--color-zinc-700);
+    --line: var(--color-zinc-800);
+    --line-strong: var(--color-zinc-700);
+    --ink: var(--color-zinc-50);
+    --ink-soft: var(--color-zinc-300);
+    --ink-muted: var(--color-zinc-400);
+    --ink-subtle: var(--color-zinc-400);
+    --ink-faint: var(--color-zinc-500);
+    --accent-soft: var(--color-blue-950);
+    --accent-soft-hover: var(--color-blue-900);
+    --accent-line: var(--color-blue-800);
+    --accent-ink: var(--color-blue-300);
+    --success-soft: var(--color-emerald-950);
+    --success-line: var(--color-emerald-800);
+    --success-ink: var(--color-emerald-300);
+    --success-strong: var(--color-emerald-100);
+    --danger-soft: var(--color-red-950);
+    --danger-line: var(--color-red-800);
+    --danger-ink: var(--color-red-400);
+    --danger-strong: var(--color-red-200);
+    --warning-soft: var(--color-amber-950);
+    --warning-soft-hover: var(--color-amber-900);
+    --warning-line: var(--color-amber-800);
+    --warning-ink: var(--color-amber-400);
+    --warning-strong: var(--color-amber-100);
+    --focus-ring: var(--color-blue-400);
+}
+
+/* Exposes the tokens as Tailwind colours: bg-surface, text-ink, border-line, bg-surface/90, etc. */
+@theme inline {
+    --color-canvas: var(--canvas);
+    --color-surface: var(--surface);
+    --color-surface-muted: var(--surface-muted);
+    --color-surface-hover: var(--surface-hover);
+    --color-surface-strong: var(--surface-strong);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-ink: var(--ink);
+    --color-ink-soft: var(--ink-soft);
+    --color-ink-muted: var(--ink-muted);
+    --color-ink-subtle: var(--ink-subtle);
+    --color-ink-faint: var(--ink-faint);
+    --color-accent-soft: var(--accent-soft);
+    --color-accent-soft-hover: var(--accent-soft-hover);
+    --color-accent-line: var(--accent-line);
+    --color-accent-ink: var(--accent-ink);
+    --color-success-soft: var(--success-soft);
+    --color-success-line: var(--success-line);
+    --color-success-ink: var(--success-ink);
+    --color-success-strong: var(--success-strong);
+    --color-danger-soft: var(--danger-soft);
+    --color-danger-line: var(--danger-line);
+    --color-danger-ink: var(--danger-ink);
+    --color-danger-strong: var(--danger-strong);
+    --color-warning-soft: var(--warning-soft);
+    --color-warning-soft-hover: var(--warning-soft-hover);
+    --color-warning-line: var(--warning-line);
+    --color-warning-ink: var(--warning-ink);
+    --color-warning-strong: var(--warning-strong);
+}
+
 @theme {
     --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
@@ -17,7 +126,7 @@ button {
 
 /* Consistent accessible keyboard focus indicator across all interactive controls. */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
 }
 
@@ -55,7 +164,7 @@ button {
     margin-top: -8px;
     border-radius: 9999px;
     background: #2563eb;
-    border: 2px solid #ffffff;
+    border: 2px solid var(--surface);
     box-shadow: 0 1px 4px rgb(37 99 235 / 0.35);
     pointer-events: auto;
     cursor: grab;
@@ -68,7 +177,7 @@ button {
     height: 22px;
     border-radius: 9999px;
     background: #2563eb;
-    border: 2px solid #ffffff;
+    border: 2px solid var(--surface);
     box-shadow: 0 1px 4px rgb(37 99 235 / 0.35);
     pointer-events: auto;
     cursor: grab;

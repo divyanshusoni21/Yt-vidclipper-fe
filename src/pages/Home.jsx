@@ -36,8 +36,8 @@ import {
 } from '../utils/timeUtils'
 
 const EMPTY_RESULTS = {
-    p720: { url: null, size: null, id: null },
-    p480: { url: null, size: null, id: null },
+    p720: { url: null, shareableUrl: null, size: null, id: null },
+    p480: { url: null, shareableUrl: null, size: null, id: null },
 }
 
 const RESOLUTION_TABS = [
@@ -335,10 +335,17 @@ function Home() {
                         const next = { ...prev }
                         data.clips.forEach((clip) => {
                             const sizeStr = clip.size ? `${clip.size}MB` : null
+                            // Preserve raw media url for inline speed preview and shareable_url for the Share URL action.
+                            const clipEntry = {
+                                url: clip.clip,
+                                shareableUrl: clip.shareable_url || null,
+                                size: sizeStr,
+                                id: clip.id,
+                            }
                             if (clip.resolution === '720p') {
-                                next.p720 = { url: clip.clip, size: sizeStr, id: clip.id }
+                                next.p720 = clipEntry
                             } else if (clip.resolution === '480p') {
-                                next.p480 = { url: clip.clip, size: sizeStr, id: clip.id }
+                                next.p480 = clipEntry
                             }
                         })
                         return next
@@ -526,44 +533,44 @@ function Home() {
         clipStatus === 'completed' || (isProcessing && clipStatus !== 'cancelled')
 
     return (
-        <div className="min-h-[100dvh] flex flex-col bg-zinc-50 text-zinc-950 font-sans overflow-x-hidden">
+        <div className="min-h-[100dvh] flex flex-col bg-canvas text-ink font-sans overflow-x-hidden">
             <Header />
 
             <main className="flex-1 pt-20 pb-14">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-5">
                     {/* Compact Studio Header */}
                     <div className="space-y-1.5">
-                        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
+                        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
                             Clip any YouTube moment in seconds.
                         </h1>
-                        <p className="text-zinc-600 text-sm sm:text-base max-w-[65ch]">
+                        <p className="text-ink-muted text-sm sm:text-base max-w-[65ch]">
                             Paste a link, set your timestamps, and download or adjust speed.
                         </p>
                     </div>
 
                     {/* Unified Clipper Workspace */}
-                    <section className="bg-white border border-zinc-200 rounded-2xl shadow-xs p-5 sm:p-6 space-y-5">
+                    <section className="bg-surface border border-line rounded-2xl shadow-xs p-5 sm:p-6 space-y-5">
                         <form onSubmit={handle_generate_clip} noValidate className="space-y-5">
                             {/* YouTube URL Field */}
                             <div className="space-y-2">
                                 <label
                                     htmlFor={urlInputId}
-                                    className="block text-sm font-semibold text-zinc-900"
+                                    className="block text-sm font-semibold text-ink"
                                 >
                                     YouTube URL
                                 </label>
                                 <div
-                                    className={`flex items-center gap-2 rounded-xl border bg-zinc-50 px-3 py-1.5 transition-colors focus-within:bg-white focus-within:ring-2 ${
+                                    className={`flex items-center gap-2 rounded-xl border bg-surface-muted px-3 py-1.5 transition-colors focus-within:bg-surface focus-within:ring-2 ${
                                         errors.youtubeUrl
                                             ? 'border-red-400 focus-within:border-red-600 focus-within:ring-red-600/20'
-                                            : 'border-zinc-200 focus-within:border-blue-500 focus-within:ring-blue-600/20'
+                                            : 'border-line focus-within:border-blue-500 focus-within:ring-blue-600/20'
                                     }`}
                                 >
                                     <YoutubeLogo
                                         size={22}
                                         weight="fill"
                                         aria-hidden="true"
-                                        className="text-red-600 shrink-0"
+                                        className="text-danger-ink shrink-0"
                                     />
                                     <input
                                         ref={urlInputRef}
@@ -579,14 +586,14 @@ function Home() {
                                         enterKeyHint="done"
                                         aria-invalid={Boolean(errors.youtubeUrl) || undefined}
                                         aria-describedby={errors.youtubeUrl ? urlErrorId : undefined}
-                                        className="flex-1 min-w-0 py-2 text-base bg-transparent border-0 outline-none text-zinc-950 placeholder:text-zinc-400"
+                                        className="flex-1 min-w-0 py-2 text-base bg-transparent border-0 outline-none text-ink placeholder:text-ink-faint"
                                     />
                                     {youtubeUrl && (
                                         <button
                                             type="button"
                                             onClick={() => handle_url_change('')}
                                             aria-label="Clear YouTube URL"
-                                            className="p-2 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-200/70 transition-colors shrink-0"
+                                            className="p-2 rounded-lg text-ink-subtle hover:text-ink hover:bg-surface-strong/70 transition-colors shrink-0"
                                         >
                                             <X size={16} weight="bold" aria-hidden="true" />
                                         </button>
@@ -596,7 +603,7 @@ function Home() {
                                         onClick={handle_paste_url}
                                         aria-label="Paste YouTube URL"
                                         title="Paste"
-                                        className="w-[38px] h-[38px] inline-flex items-center justify-center rounded-lg bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 transition-colors shrink-0"
+                                        className="w-[38px] h-[38px] inline-flex items-center justify-center rounded-lg bg-surface border border-line text-ink-soft hover:bg-surface-hover hover:text-ink transition-colors shrink-0"
                                     >
                                         <ClipboardText size={18} weight="bold" aria-hidden="true" />
                                     </button>
@@ -605,7 +612,7 @@ function Home() {
                                     <p
                                         id={urlErrorId}
                                         role="alert"
-                                        className="text-sm font-medium text-red-600 flex items-center gap-1.5"
+                                        className="text-sm font-medium text-danger-ink flex items-center gap-1.5"
                                     >
                                         <WarningCircle size={16} weight="bold" aria-hidden="true" />
                                         {errors.youtubeUrl}
@@ -614,10 +621,10 @@ function Home() {
                             </div>
 
                             {/* Persistent side-by-side layout: video preview on the left, timestamp controls on the right */}
-                            <div className="pt-4 border-t border-zinc-200 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                            <div className="pt-4 border-t border-line grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                                 <div className="lg:col-span-6 min-w-0 space-y-2.5">
                                     {videoId ? (
-                                        <div className="w-full aspect-video rounded-xl overflow-hidden bg-zinc-950 border border-zinc-200">
+                                        <div className="w-full aspect-video rounded-xl overflow-hidden bg-zinc-950 border border-line">
                                             <iframe
                                                 ref={iframeRef}
                                                 onLoad={() => post_youtube_listening(iframeRef.current)}
@@ -629,15 +636,15 @@ function Home() {
                                             />
                                         </div>
                                     ) : (
-                                        <div className="w-full aspect-video rounded-xl bg-zinc-50 border border-dashed border-zinc-300 flex flex-col items-center justify-center text-center px-6 gap-2">
+                                        <div className="w-full aspect-video rounded-xl bg-surface-muted border border-dashed border-line-strong flex flex-col items-center justify-center text-center px-6 gap-2">
                                             <YoutubeLogo
                                                 size={36}
                                                 weight="duotone"
                                                 aria-hidden="true"
-                                                className="text-zinc-400"
+                                                className="text-ink-faint"
                                             />
-                                            <p className="text-sm font-semibold text-zinc-700">Video preview</p>
-                                            <p className="text-xs text-zinc-500 max-w-xs">
+                                            <p className="text-sm font-semibold text-ink-soft">Video preview</p>
+                                            <p className="text-xs text-ink-subtle max-w-xs">
                                                 Paste a YouTube link above to load the player.
                                             </p>
                                         </div>
@@ -661,16 +668,16 @@ function Home() {
                                     />
 
                                     <div className="space-y-3 min-w-0">
-                                        <div className="flex items-center justify-between gap-2 flex-wrap px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs">
+                                        <div className="flex items-center justify-between gap-2 flex-wrap px-3.5 py-2 rounded-xl bg-surface-muted border border-line text-xs">
                                             <span
                                                 className={`font-mono tabular-nums font-semibold ${
                                                     selectedLengthSeconds >= 5 && selectedLengthSeconds <= 300
-                                                        ? 'text-blue-700'
+                                                        ? 'text-accent-ink'
                                                         : selectedLengthSeconds > 300 ||
                                                             (selectedLengthSeconds > 0 &&
                                                                 selectedLengthSeconds < 5)
-                                                          ? 'text-red-600'
-                                                          : 'text-zinc-800'
+                                                          ? 'text-danger-ink'
+                                                          : 'text-ink-soft'
                                                 }`}
                                             >
                                                 Clip length:{' '}
@@ -678,7 +685,7 @@ function Home() {
                                                     ? format_duration(selectedLengthSeconds)
                                                     : '0:00'}
                                             </span>
-                                            <span className="text-zinc-500">Allowed: 5s to 5m</span>
+                                            <span className="text-ink-subtle">Allowed: 5s to 5m</span>
                                         </div>
 
                                         <div className="flex items-center gap-2.5 w-full">
@@ -753,13 +760,13 @@ function Home() {
                         {(errors.logic || errors.api) && (
                             <div
                                 role="alert"
-                                className="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 text-sm font-medium flex items-start gap-2.5"
+                                className="bg-danger-soft border border-danger-line text-danger-strong rounded-xl px-4 py-3 text-sm font-medium flex items-start gap-2.5"
                             >
                                 <WarningCircle
                                     size={18}
                                     weight="bold"
                                     aria-hidden="true"
-                                    className="text-red-600 shrink-0 mt-0.5"
+                                    className="text-danger-ink shrink-0 mt-0.5"
                                 />
                                 <span>{errors.logic || errors.api}</span>
                             </div>
@@ -771,7 +778,7 @@ function Home() {
                         <section className="space-y-4">
                             {isProcessing ? (
                                 /* Show only the centered loader container while clips are generating. */
-                                <div className="bg-white rounded-2xl border border-zinc-200 p-4 sm:p-5 flex items-center justify-center">
+                                <div className="bg-surface rounded-2xl border border-line p-4 sm:p-5 flex items-center justify-center">
                                     <ClipLoader ariaLabel="Creating clips" />
                                 </div>
                             ) : (
@@ -780,7 +787,7 @@ function Home() {
                                         <div
                                             role="tablist"
                                             aria-label="Clip resolution"
-                                            className="inline-grid grid-cols-2 shrink-0 sm:min-w-[180px] p-1 rounded-xl bg-zinc-200/70 border border-zinc-200"
+                                            className="inline-grid grid-cols-2 shrink-0 sm:min-w-[180px] p-1 rounded-xl bg-surface-strong/70 border border-line"
                                         >
                                             {RESOLUTION_TABS.map((tab, index) => {
                                                 const isActive = activeResolution === tab.id
@@ -813,8 +820,8 @@ function Home() {
                                                         onKeyDown={(e) => handle_resolution_tab_keydown(index, e)}
                                                         className={`min-h-[32px] sm:min-h-[38px] px-3 sm:px-5 py-1 sm:py-1.5 rounded-lg font-mono tabular-nums text-xs sm:text-sm font-semibold transition-all disabled:opacity-45 disabled:cursor-not-allowed ${
                                                             isActive
-                                                                ? 'bg-blue-50 text-blue-700 border border-blue-200 shadow-xs'
-                                                                : 'text-zinc-600 border border-transparent hover:text-zinc-900'
+                                                                ? 'bg-accent-soft text-accent-ink border border-accent-line shadow-xs'
+                                                                : 'text-ink-muted border border-transparent hover:text-ink'
                                                         }`}
                                                     >
                                                         {tab.label}
@@ -823,7 +830,7 @@ function Home() {
                                             })}
                                         </div>
 
-                                        <span className="ml-auto font-mono tabular-nums text-[11px] sm:text-xs font-medium text-zinc-600 bg-white border border-zinc-200 px-2 sm:px-3 py-1 rounded-lg whitespace-nowrap truncate">
+                                        <span className="ml-auto font-mono tabular-nums text-[11px] sm:text-xs font-medium text-ink-muted bg-surface border border-line px-2 sm:px-3 py-1 rounded-lg whitespace-nowrap truncate">
                                             {startTime} to {endTime} ({format_duration(effectiveClipDuration)})
                                         </span>
                                     </div>
@@ -868,17 +875,17 @@ function Home() {
                                         <form
                                             onSubmit={handle_send_email}
                                             noValidate
-                                            className="bg-white border border-zinc-200 rounded-2xl p-4 sm:p-5 space-y-3"
+                                            className="bg-surface border border-line rounded-2xl p-4 sm:p-5 space-y-3"
                                         >
                                             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                                                 <div className="space-y-1 flex-1">
                                                     <label
                                                         htmlFor={emailInputId}
-                                                        className="block text-sm font-semibold text-zinc-900"
+                                                        className="block text-sm font-semibold text-ink"
                                                     >
                                                         Send clips to email
                                                     </label>
-                                                    <p className="text-xs text-zinc-500">
+                                                    <p className="text-xs text-ink-subtle">
                                                         Receive download links for both clips in your inbox.
                                                     </p>
                                                 </div>
@@ -895,12 +902,13 @@ function Home() {
                                                             setEmailFeedback(null)
                                                         }}
                                                         placeholder="you@example.com"
-                                                        className="min-h-[44px] px-3.5 py-2 rounded-xl border border-zinc-200 bg-zinc-50 focus:bg-white text-sm text-zinc-950 placeholder:text-zinc-400 outline-none focus:border-zinc-400 sm:w-64"
+                                                        className="min-h-[44px] px-3.5 py-2 rounded-xl border border-line bg-surface-muted focus:bg-surface text-sm text-ink placeholder:text-ink-faint outline-none focus:border-line-strong sm:w-64"
                                                     />
+                                                    {/* Inverted in dark mode: a zinc-900 button would blend into the dark card. */}
                                                     <button
                                                         type="submit"
                                                         disabled={isEmailSending}
-                                                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold transition-colors disabled:opacity-50 whitespace-nowrap"
+                                                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-950 text-sm font-semibold transition-colors disabled:opacity-50 whitespace-nowrap"
                                                     >
                                                         {isEmailSending ? (
                                                             <>
@@ -927,8 +935,8 @@ function Home() {
                                                     role={emailFeedback.type === 'error' ? 'alert' : 'status'}
                                                     className={`text-xs font-medium flex items-center gap-1.5 ${
                                                         emailFeedback.type === 'success'
-                                                            ? 'text-emerald-700'
-                                                            : 'text-red-600'
+                                                            ? 'text-success-ink'
+                                                            : 'text-danger-ink'
                                                     }`}
                                                 >
                                                     {emailFeedback.type === 'success' ? (
@@ -955,16 +963,16 @@ function Home() {
                     aria-live="polite"
                     className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 pointer-events-none px-4 w-full max-w-max"
                 >
-                    <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-950 shadow-md px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-success-soft border border-success-line text-success-strong shadow-md px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap">
                         <CheckCircle
                             size={17}
                             weight="fill"
                             aria-hidden="true"
-                            className="text-emerald-600 shrink-0"
+                            className="text-success-ink shrink-0"
                         />
                         <span>
                             Clips created in{' '}
-                            <span className="font-mono tabular-nums text-emerald-800">
+                            <span className="font-mono tabular-nums text-success-ink">
                                 {format_countdown(completionNoticeSeconds)}
                             </span>
                         </span>

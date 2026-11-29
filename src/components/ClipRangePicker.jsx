@@ -188,7 +188,7 @@ function TimestampBox({
         <div className="space-y-1.5 min-w-0">
             <span
                 id={labelId}
-                className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500"
+                className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-subtle"
             >
                 {dotClass && <span aria-hidden="true" className={`w-2 h-2 rounded-full ${dotClass}`} />}
                 {label}
@@ -197,7 +197,7 @@ function TimestampBox({
             <div
                 role="group"
                 aria-labelledby={labelId}
-                className={`flex items-center justify-center gap-0.5 sm:gap-1.5 min-h-[48px] px-2 sm:px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 transition-colors focus-within:bg-white focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-600/20 ${
+                className={`flex items-center justify-center gap-0.5 sm:gap-1.5 min-h-[48px] px-2 sm:px-3 py-2 rounded-xl bg-surface-muted border border-line transition-colors focus-within:bg-surface focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-600/20 ${
                     disabled ? 'opacity-60 cursor-not-allowed' : ''
                 }`}
             >
@@ -211,7 +211,7 @@ function TimestampBox({
                             {idx > 0 && (
                                 <span
                                     aria-hidden="true"
-                                    className="font-mono font-semibold text-sm sm:text-base text-zinc-400 select-none"
+                                    className="font-mono font-semibold text-sm sm:text-base text-ink-faint select-none"
                                 >
                                     :
                                 </span>
@@ -231,7 +231,7 @@ function TimestampBox({
                                 }
                                 onKeyDown={(e) => handle_key_down(seg.key, idx, e)}
                                 onPaste={handle_paste}
-                                className="w-7 sm:w-8 py-0.5 text-center font-mono tabular-nums text-base sm:text-lg font-medium text-zinc-900 bg-transparent rounded-md border-0 outline-none focus-visible:outline-none focus:bg-blue-50 focus:text-blue-700 disabled:cursor-not-allowed"
+                                className="w-7 sm:w-8 py-0.5 text-center font-mono tabular-nums text-base sm:text-lg font-medium text-ink bg-transparent rounded-md border-0 outline-none focus-visible:outline-none focus:bg-accent-soft focus:text-accent-ink disabled:cursor-not-allowed"
                             />
                         </div>
                     )
@@ -342,7 +342,7 @@ function ClipRangePicker({
                         disabled ? 'cursor-not-allowed' : 'cursor-pointer'
                     }`}
                 >
-                    <div className="w-full h-1.5 rounded-full bg-zinc-200 overflow-hidden relative">
+                    <div className="w-full h-1.5 rounded-full bg-surface-strong overflow-hidden relative">
                         <div
                             className="absolute inset-y-0 bg-blue-600 rounded-full"
                             style={{
@@ -387,7 +387,7 @@ function ClipRangePicker({
                     />
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] font-mono tabular-nums text-zinc-400">
+                <div className="flex items-center justify-between text-[11px] font-mono tabular-nums text-ink-faint">
                     <span>0:00</span>
                     <span>{format_duration(sliderMax)}</span>
                 </div>
