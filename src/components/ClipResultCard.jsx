@@ -58,11 +58,11 @@ function ClipResultCard({
     }
 
     return (
-        <div className="bg-white rounded-2xl border border-zinc-200 p-4 sm:p-5">
+        <div className="bg-surface rounded-2xl border border-line p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2 sm:gap-3">
                 <div className="flex items-center gap-2 flex-wrap min-w-0">
                     {clip?.size && (
-                        <span className="font-mono tabular-nums text-xs text-zinc-600 bg-zinc-50 border border-zinc-200 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">
+                        <span className="font-mono tabular-nums text-xs text-ink-muted bg-surface-muted border border-line px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">
                             {clip.size}
                         </span>
                     )}
@@ -79,8 +79,8 @@ function ClipResultCard({
                         onClick={() => setIsSpeedEditorOpen((prev) => !prev)}
                         className={`inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap ${
                             isSpeedEditorOpen
-                                ? 'bg-blue-100 text-blue-800 border-blue-300'
-                                : 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
+                                ? 'bg-accent-soft-hover text-accent-ink border-accent-line'
+                                : 'bg-accent-soft text-accent-ink border-accent-line hover:bg-accent-soft-hover'
                         }`}
                     >
                         <Gauge size={16} weight="bold" aria-hidden="true" />
@@ -101,10 +101,10 @@ function ClipResultCard({
                         aria-label={`Share URL for ${resolution} clip`}
                         title={copyState === 'copied' ? 'Copied!' : 'Share URL'}
                         onClick={handle_share_url}
-                        className="w-[38px] h-[38px] sm:w-[40px] sm:h-[40px] inline-flex items-center justify-center rounded-xl bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-[38px] h-[38px] sm:w-[40px] sm:h-[40px] inline-flex items-center justify-center rounded-xl bg-accent-soft text-accent-ink border border-accent-line hover:bg-accent-soft-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {copyState === 'copied' ? (
-                            <Check size={17} weight="bold" aria-hidden="true" className="text-emerald-600" />
+                            <Check size={17} weight="bold" aria-hidden="true" className="text-success-ink" />
                         ) : (
                             <LinkSimple size={17} weight="bold" aria-hidden="true" />
                         )}
@@ -116,7 +116,7 @@ function ClipResultCard({
                         aria-label={`Download ${resolution} clip`}
                         title={isDownloading ? 'Downloading...' : 'Download'}
                         onClick={handle_download}
-                        className="w-[38px] h-[38px] sm:w-[40px] sm:h-[40px] inline-flex items-center justify-center rounded-xl bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-[38px] h-[38px] sm:w-[40px] sm:h-[40px] inline-flex items-center justify-center rounded-xl bg-accent-soft text-accent-ink border border-accent-line hover:bg-accent-soft-hover transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isDownloading ? (
                             <CircleNotch size={17} weight="bold" aria-hidden="true" className="animate-spin" />
@@ -128,13 +128,13 @@ function ClipResultCard({
             </div>
 
             {copyState === 'error' && (
-                <p role="alert" className="mt-3 text-xs font-medium text-red-700">
+                <p role="alert" className="mt-3 text-xs font-medium text-danger-ink">
                     Unable to copy URL to clipboard in this browser.
                 </p>
             )}
 
             {downloadError && (
-                <p role="alert" className="mt-3 text-xs font-medium text-red-700">
+                <p role="alert" className="mt-3 text-xs font-medium text-danger-ink">
                     {downloadError}
                 </p>
             )}

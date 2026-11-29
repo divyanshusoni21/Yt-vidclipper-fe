@@ -29,30 +29,30 @@ function Footer() {
     }
 
     return (
-        <footer className="bg-white border-t border-zinc-200 text-zinc-600 mt-auto">
+        <footer className="bg-surface border-t border-line text-ink-muted mt-auto">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 justify-between">
                     <div className="space-y-3">
                         <Logo />
-                        <p className="text-sm text-zinc-600 leading-relaxed max-w-xs">
+                        <p className="text-sm text-ink-muted leading-relaxed max-w-xs">
                             Fast YouTube clip extraction and playback speed editing in one place.
                         </p>
                     </div>
 
                     <div className="space-y-3 md:justify-self-end w-full max-w-xs">
-                        <h3 className="text-sm font-semibold text-zinc-950">Contact</h3>
+                        <h3 className="text-sm font-semibold text-ink">Contact</h3>
                         <div className="flex flex-col gap-2.5">
-                            <div className="flex items-center gap-2.5 bg-zinc-50 border border-zinc-200 px-3.5 py-2 rounded-xl text-zinc-700">
-                                <EnvelopeSimple size={17} weight="bold" aria-hidden="true" className="text-zinc-500 shrink-0" />
+                            <div className="flex items-center gap-2.5 bg-surface-muted border border-line px-3.5 py-2 rounded-xl text-ink-soft">
+                                <EnvelopeSimple size={17} weight="bold" aria-hidden="true" className="text-ink-subtle shrink-0" />
                                 <span className="text-xs sm:text-sm truncate flex-1">{adminEmail}</span>
                                 <button
                                     type="button"
                                     onClick={handle_copy_email}
                                     aria-label={copied ? 'Email copied' : 'Copy contact email'}
-                                    className="p-1.5 rounded-lg text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200/70 transition-colors shrink-0"
+                                    className="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-surface-strong/70 transition-colors shrink-0"
                                 >
                                     {copied ? (
-                                        <Check size={15} weight="bold" aria-hidden="true" className="text-emerald-600" />
+                                        <Check size={15} weight="bold" aria-hidden="true" className="text-success-ink" />
                                     ) : (
                                         <Copy size={15} weight="bold" aria-hidden="true" />
                                     )}
@@ -66,16 +66,16 @@ function Footer() {
                                 href="https://buymeacoffee.com/divyanshu_soni"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-between gap-2 bg-zinc-50 hover:bg-zinc-100 text-zinc-900 border border-zinc-200 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors"
+                                className="inline-flex items-center justify-between gap-2 bg-surface-muted hover:bg-surface-hover text-ink border border-line px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors"
                             >
                                 <span>Buy me a coffee</span>
-                                <Coffee size={18} weight="bold" aria-hidden="true" className="text-amber-600" />
+                                <Coffee size={18} weight="bold" aria-hidden="true" className="text-warning-ink" />
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <div className="border-t border-zinc-200 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-zinc-500">
+                <div className="border-t border-line mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-ink-subtle">
                     <p>&copy; {new Date().getFullYear()} {projectName}. All rights reserved.</p>
                     <div className="flex items-center gap-2">
                         <a
@@ -83,7 +83,7 @@ function Footer() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="LinkedIn"
-                            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 transition-colors"
+                            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-line bg-surface-muted text-ink-muted hover:text-ink hover:bg-surface-hover transition-colors"
                         >
                             <LinkedinLogo size={18} weight="regular" aria-hidden="true" />
                         </a>
@@ -92,7 +92,7 @@ function Footer() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Twitter"
-                            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 transition-colors"
+                            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-line bg-surface-muted text-ink-muted hover:text-ink hover:bg-surface-hover transition-colors"
                         >
                             <XLogo size={18} weight="regular" aria-hidden="true" />
                         </a>
@@ -101,7 +101,7 @@ function Footer() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Instagram"
-                            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 transition-colors"
+                            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-line bg-surface-muted text-ink-muted hover:text-ink hover:bg-surface-hover transition-colors"
                         >
                             <InstagramLogo size={18} weight="regular" aria-hidden="true" />
                         </a>
@@ -110,7 +110,7 @@ function Footer() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="GitHub"
-                            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 transition-colors"
+                            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-line bg-surface-muted text-ink-muted hover:text-ink hover:bg-surface-hover transition-colors"
                         >
                             <GithubLogo size={18} weight="regular" aria-hidden="true" />
                         </a>
@@ -119,7 +119,7 @@ function Footer() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Website"
-                            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 transition-colors"
+                            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-line bg-surface-muted text-ink-muted hover:text-ink hover:bg-surface-hover transition-colors"
                         >
                             <Globe size={18} weight="regular" aria-hidden="true" />
                         </a>

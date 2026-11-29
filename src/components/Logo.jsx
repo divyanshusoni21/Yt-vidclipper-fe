@@ -10,7 +10,7 @@ const Logo = ({ className = '' }) => {
             <span className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs shrink-0">
                 <Scissors size={18} weight="bold" aria-hidden="true" />
             </span>
-            <span className="text-lg font-bold tracking-tight text-zinc-950 whitespace-nowrap">
+            <span className="text-lg font-bold tracking-tight text-ink whitespace-nowrap">
                 {projectName}
             </span>
         </div>
