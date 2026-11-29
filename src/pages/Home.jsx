@@ -36,8 +36,8 @@ import {
 } from '../utils/timeUtils'
 
 const EMPTY_RESULTS = {
-    p720: { url: null, size: null, id: null },
-    p480: { url: null, size: null, id: null },
+    p720: { url: null, shareableUrl: null, size: null, id: null },
+    p480: { url: null, shareableUrl: null, size: null, id: null },
 }
 
 const RESOLUTION_TABS = [
@@ -335,10 +335,17 @@ function Home() {
                         const next = { ...prev }
                         data.clips.forEach((clip) => {
                             const sizeStr = clip.size ? `${clip.size}MB` : null
+                            // Preserve raw media url for inline speed preview and shareable_url for the Share URL action.
+                            const clipEntry = {
+                                url: clip.clip,
+                                shareableUrl: clip.shareable_url || null,
+                                size: sizeStr,
+                                id: clip.id,
+                            }
                             if (clip.resolution === '720p') {
-                                next.p720 = { url: clip.clip, size: sizeStr, id: clip.id }
+                                next.p720 = clipEntry
                             } else if (clip.resolution === '480p') {
-                                next.p480 = { url: clip.clip, size: sizeStr, id: clip.id }
+                                next.p480 = clipEntry
                             }
                         })
                         return next

@@ -209,6 +209,23 @@ export const cancelRequest = async (requestId, requestType) => {
 }
 
 /**
+ * Fetches a single clip's playback URL and metadata by its UUID.
+ */
+export const getClipById = async (clipId) => {
+    const response = await fetch(
+        `${API_BASE_URL}/api/clip/${encodeURIComponent(clipId)}/`,
+        {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        }
+    )
+
+    return handle_response(response, 'Failed to load clip')
+}
+
+/**
  * Fetches a clip or speed-edited clip as a blob and triggers a browser download.
  */
 export const downloadClipBlob = async (clipId, fileType = 'clip', fileName = 'clip.mp4') => {

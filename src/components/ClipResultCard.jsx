@@ -7,9 +7,8 @@ import {
     Gauge,
     LinkSimple,
 } from '@phosphor-icons/react'
-import { API_BASE_URL } from '../config'
 import { ApiError, downloadClipBlob } from '../api/clipService'
-import { copy_text_to_clipboard, resolve_media_url } from '../utils/timeUtils'
+import { copy_text_to_clipboard } from '../utils/timeUtils'
 import InlineSpeedEditor from './InlineSpeedEditor'
 
 /**
@@ -31,11 +30,13 @@ function ClipResultCard({
     const [downloadError, setDownloadError] = useState('')
 
     const isClipReady = Boolean(clip?.url && clip?.id)
+    // Prefer backend-provided shareableUrl, with a frontend route fallback for cached session entries.
+    const shareUrl =
+        clip?.shareableUrl || (clip?.id ? `${window.location.origin}/clip/${clip.id}` : '')
 
     const handle_share_url = async () => {
-        if (!clip?.url) return
-        const fullUrl = resolve_media_url(clip.url, API_BASE_URL)
-        const ok = await copy_text_to_clipboard(fullUrl)
+        if (!shareUrl) return
+        const ok = await copy_text_to_clipboard(shareUrl)
         setCopyState(ok ? 'copied' : 'error')
         setTimeout(() => setCopyState('idle'), 2500)
     }
@@ -97,7 +98,7 @@ function ClipResultCard({
 
                     <button
                         type="button"
-                        disabled={!clip?.url}
+                        disabled={!shareUrl}
                         aria-label={`Share URL for ${resolution} clip`}
                         title={copyState === 'copied' ? 'Copied!' : 'Share URL'}
                         onClick={handle_share_url}

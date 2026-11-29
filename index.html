@@ -5,6 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Youtube Video Clipper - Clip YouTube Videos</title>
+    <script>
+      // Apply the saved (or OS) theme before first paint so dark-mode users never see a light flash.
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('theme');
+          var isDark = savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (e) { /* storage blocked: fall back to light */ }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
