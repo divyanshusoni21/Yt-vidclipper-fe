@@ -1,6 +1,5 @@
 # YT Vidclipper (Frontend)
 [![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen.svg)](https://yt-vidclipper-fe.vercel.app/)
-[![Frontend Repo](https://img.shields.io/badge/Frontend-Repository-blue.svg)](https://github.com/divyanshusoni21/Yt-vidclipper-fe)
 [![Backend Repo](https://img.shields.io/badge/Backend-Repository-blue.svg)](https://github.com/divyanshusoni21/Yt-Vidclipper-be)
 
 A sleek React application designed for content creators to easily extract clips from YouTube videos and adjust playback speed for social media platforms.
