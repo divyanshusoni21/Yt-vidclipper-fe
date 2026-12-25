@@ -37,12 +37,14 @@ import {
 
 const EMPTY_RESULTS = {
     p720: { url: null, shareableUrl: null, size: null, id: null },
-    p480: { url: null, shareableUrl: null, size: null, id: null },
+    // 480p clip generation is temporarily disabled on the backend.
+    // p480: { url: null, shareableUrl: null, size: null, id: null },
 }
 
 const RESOLUTION_TABS = [
-    { id: '720p', label: '720' },
-    { id: '480p', label: '480' },
+    { id: '720p', label: '720p' },
+    // Uncomment when 480p clip generation is re-enabled on the backend.
+    // { id: '480p', label: '480p' },
 ]
 
 const read_stored_results = () => {
@@ -344,9 +346,11 @@ function Home() {
                             }
                             if (clip.resolution === '720p') {
                                 next.p720 = clipEntry
-                            } else if (clip.resolution === '480p') {
-                                next.p480 = clipEntry
                             }
+                            // 480p clip generation is temporarily disabled.
+                            // else if (clip.resolution === '480p') {
+                            //     next.p480 = clipEntry
+                            // }
                         })
                         return next
                     })
@@ -504,7 +508,7 @@ function Home() {
 
         try {
             await sendClipToEmail(clipRequestId, trimmedEmail)
-            setEmailFeedback({ type: 'success', text: `Clips sent to ${trimmedEmail}.` })
+            setEmailFeedback({ type: 'success', text: `Clip sent to ${trimmedEmail}.` })
             setEmail('')
         } catch (err) {
             setEmailFeedback({
@@ -713,7 +717,7 @@ function Home() {
                                                     </>
                                                 ) : isProcessing ? (
                                                     <>
-                                                        <span>Creating clips</span>
+                                                        <span>Creating clip</span>
                                                         <span className="font-mono tabular-nums text-white/90">
                                                             ({format_duration(elapsedSeconds)})
                                                         </span>
@@ -726,7 +730,7 @@ function Home() {
                                                 ) : (
                                                     <>
                                                         <Scissors size={18} weight="bold" aria-hidden="true" />
-                                                        Get Clips
+                                                        Get Clip
                                                     </>
                                                 )}
                                             </button>
@@ -777,58 +781,65 @@ function Home() {
                     {showResultsSection && (
                         <section className="space-y-4">
                             {isProcessing ? (
-                                /* Show only the centered loader container while clips are generating. */
+                                /* Show only the centered loader container while the clip is generating. */
                                 <div className="bg-surface rounded-2xl border border-line p-4 sm:p-5 flex items-center justify-center">
-                                    <ClipLoader ariaLabel="Creating clips" />
+                                    <ClipLoader ariaLabel="Creating clip" />
                                 </div>
                             ) : (
                                 <>
                                     <div className="flex items-center justify-between gap-2">
-                                        <div
-                                            role="tablist"
-                                            aria-label="Clip resolution"
-                                            className="inline-grid grid-cols-2 shrink-0 sm:min-w-[180px] p-1 rounded-xl bg-surface-strong/70 border border-line"
-                                        >
-                                            {RESOLUTION_TABS.map((tab, index) => {
-                                                const isActive = activeResolution === tab.id
-                                                const isTabDisabled = Boolean(
-                                                    activeSpeedEditResolution &&
-                                                        activeSpeedEditResolution !== tab.id
-                                                )
-                                                return (
-                                                    <button
-                                                        key={tab.id}
-                                                        ref={(el) => {
-                                                            resolutionTabRefs.current[tab.id] = el
-                                                        }}
-                                                        type="button"
-                                                        role="tab"
-                                                        id={`${resolutionTabsId}-tab-${tab.id}`}
-                                                        aria-selected={isActive}
-                                                        aria-controls={`${resolutionTabsId}-panel-${tab.id}`}
-                                                        aria-label={`${tab.id} clip`}
-                                                        tabIndex={isActive ? 0 : -1}
-                                                        disabled={isTabDisabled}
-                                                        title={
-                                                            isTabDisabled
-                                                                ? 'Wait for speed edit to finish'
-                                                                : undefined
-                                                        }
-                                                        onClick={() => {
-                                                            if (!isTabDisabled) setActiveResolution(tab.id)
-                                                        }}
-                                                        onKeyDown={(e) => handle_resolution_tab_keydown(index, e)}
-                                                        className={`min-h-[32px] sm:min-h-[38px] px-3 sm:px-5 py-1 sm:py-1.5 rounded-lg font-mono tabular-nums text-xs sm:text-sm font-semibold transition-all disabled:opacity-45 disabled:cursor-not-allowed ${
-                                                            isActive
-                                                                ? 'bg-accent-soft text-accent-ink border border-accent-line shadow-xs'
-                                                                : 'text-ink-muted border border-transparent hover:text-ink'
-                                                        }`}
-                                                    >
-                                                        {tab.label}
-                                                    </button>
-                                                )
-                                            })}
-                                        </div>
+                                        {/* Show a single resolution pill when only 720p is enabled; restore tablist when multiple resolutions exist. */}
+                                        {RESOLUTION_TABS.length > 1 ? (
+                                            <div
+                                                role="tablist"
+                                                aria-label="Clip resolution"
+                                                className="inline-grid grid-cols-2 shrink-0 sm:min-w-[180px] p-1 rounded-xl bg-surface-strong/70 border border-line"
+                                            >
+                                                {RESOLUTION_TABS.map((tab, index) => {
+                                                    const isActive = activeResolution === tab.id
+                                                    const isTabDisabled = Boolean(
+                                                        activeSpeedEditResolution &&
+                                                            activeSpeedEditResolution !== tab.id
+                                                    )
+                                                    return (
+                                                        <button
+                                                            key={tab.id}
+                                                            ref={(el) => {
+                                                                resolutionTabRefs.current[tab.id] = el
+                                                            }}
+                                                            type="button"
+                                                            role="tab"
+                                                            id={`${resolutionTabsId}-tab-${tab.id}`}
+                                                            aria-selected={isActive}
+                                                            aria-controls={`${resolutionTabsId}-panel-${tab.id}`}
+                                                            aria-label={`${tab.id} clip`}
+                                                            tabIndex={isActive ? 0 : -1}
+                                                            disabled={isTabDisabled}
+                                                            title={
+                                                                isTabDisabled
+                                                                    ? 'Wait for speed edit to finish'
+                                                                    : undefined
+                                                            }
+                                                            onClick={() => {
+                                                                if (!isTabDisabled) setActiveResolution(tab.id)
+                                                            }}
+                                                            onKeyDown={(e) => handle_resolution_tab_keydown(index, e)}
+                                                            className={`min-h-[32px] sm:min-h-[38px] px-3 sm:px-5 py-1 sm:py-1.5 rounded-lg font-mono tabular-nums text-xs sm:text-sm font-semibold transition-all disabled:opacity-45 disabled:cursor-not-allowed ${
+                                                                isActive
+                                                                    ? 'bg-accent-soft text-accent-ink border border-accent-line shadow-xs'
+                                                                    : 'text-ink-muted border border-transparent hover:text-ink'
+                                                            }`}
+                                                        >
+                                                            {tab.label}
+                                                        </button>
+                                                    )
+                                                })}
+                                            </div>
+                                        ) : (
+                                            <span className="inline-flex items-center px-3 py-1 rounded-lg bg-accent-soft text-accent-ink border border-accent-line font-mono tabular-nums text-xs sm:text-sm font-semibold">
+                                                {RESOLUTION_TABS[0].label}
+                                            </span>
+                                        )}
 
                                         <span className="ml-auto font-mono tabular-nums text-[11px] sm:text-xs font-medium text-ink-muted bg-surface border border-line px-2 sm:px-3 py-1 rounded-lg whitespace-nowrap truncate">
                                             {startTime} to {endTime} ({format_duration(effectiveClipDuration)})
@@ -836,11 +847,14 @@ function Home() {
                                     </div>
 
                                     <div>
-                                        {/* Keep both resolution cards mounted so switching tabs preserves open or active speed edits. */}
                                         <div
-                                            role="tabpanel"
+                                            role={RESOLUTION_TABS.length > 1 ? 'tabpanel' : undefined}
                                             id={`${resolutionTabsId}-panel-720p`}
-                                            aria-labelledby={`${resolutionTabsId}-tab-720p`}
+                                            aria-labelledby={
+                                                RESOLUTION_TABS.length > 1
+                                                    ? `${resolutionTabsId}-tab-720p`
+                                                    : undefined
+                                            }
                                             hidden={activeResolution !== '720p'}
                                         >
                                             <ClipResultCard
@@ -853,6 +867,7 @@ function Home() {
                                                 onSpeedProcessingChange={handle_speed_processing_change}
                                             />
                                         </div>
+                                        {/* 480p clip card is temporarily disabled; uncomment when 480p is re-enabled.
                                         <div
                                             role="tabpanel"
                                             id={`${resolutionTabsId}-panel-480p`}
@@ -869,6 +884,7 @@ function Home() {
                                                 onSpeedProcessingChange={handle_speed_processing_change}
                                             />
                                         </div>
+                                        */}
                                     </div>
 
                                     {clipStatus === 'completed' && (
@@ -883,10 +899,10 @@ function Home() {
                                                         htmlFor={emailInputId}
                                                         className="block text-sm font-semibold text-ink"
                                                     >
-                                                        Send clips to email
+                                                        Send clip to email
                                                     </label>
                                                     <p className="text-xs text-ink-subtle">
-                                                        Receive download links for both clips in your inbox.
+                                                        Receive the download link for your clip in your inbox.
                                                     </p>
                                                 </div>
 
@@ -971,7 +987,7 @@ function Home() {
                             className="text-success-ink shrink-0"
                         />
                         <span>
-                            Clips created in{' '}
+                            Clip created in{' '}
                             <span className="font-mono tabular-nums text-success-ink">
                                 {format_countdown(completionNoticeSeconds)}
                             </span>
